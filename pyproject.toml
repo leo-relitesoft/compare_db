@@ -7,7 +7,10 @@ authors = [
     { name = "leo", email = "leo.relitesoft@mail.ru" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "alembic>=1.20.1",
+    "sqlalchemy>=2.1.10",
+]
 
 [project.scripts]
 compare-db = "compare_db:main"
