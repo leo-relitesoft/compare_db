@@ -4,6 +4,7 @@ from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
 from compare_db.db import get_engines
+from compare_db.items import load_erp_items
 
 
 def _ping(engine: Engine) -> str:
@@ -13,11 +14,16 @@ def _ping(engine: Engine) -> str:
 
 
 def main() -> None:
-    engines = get_engines()
-    with ThreadPoolExecutor(max_workers=len(engines)) as pool:
-        targets = list(pool.map(_ping, engines))
-    for target in targets:
-        print(f"Connected to {target}")
+    erp_engine, front_engine = get_engines()
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        erp_task = pool.submit(load_erp_items, erp_engine)
+        front_task = pool.submit(_ping, front_engine)
+        erp_items = erp_task.result()
+        front_target = front_task.result()
+
+    print(f"Connected to {erp_engine.url.render_as_string(hide_password=True)}")
+    print(f"Connected to {front_target}")
+    print(f"Loaded {len(erp_items)} ERP items")
 
 
 if __name__ == "__main__":

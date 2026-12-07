@@ -1,0 +1,26 @@
+
+CREATE TABLE `product` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `article` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `category_id` int DEFAULT NULL,
+  `is_visible` int NOT NULL,
+  `status` int DEFAULT NULL,
+  `balance` int DEFAULT NULL,
+  `popularity` int DEFAULT NULL,
+  `inclusive` int DEFAULT NULL,
+  `slug` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `name` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `description` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `age_id` int DEFAULT NULL,
+  `length` int DEFAULT NULL,
+  `width` int DEFAULT NULL,
+  `height` int DEFAULT NULL,
+  `area` int DEFAULT NULL,
+  `fall_height` int DEFAULT NULL,
+  `joint` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `show3d` int DEFAULT '0',
+  `is_scientific` int DEFAULT '0',
+  `updated_at` int DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `product-slug-idx` (`slug`)
+) ENGINE=InnoDB AUTO_INCREMENT=61470 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
