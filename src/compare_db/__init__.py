@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from compare-db!")
+print("Hello from compare-db!")
